@@ -1,0 +1,20 @@
+{
+  "name": "teach-and-learn-math",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Static interactive math teaching web app compiling lesson plans into Manim visualizations, Pocket TTS (Alba) narration, ACE Music V1 Flash underscores, and interactive math labs.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173 --strictPort"
+  },
+  "dependencies": {
+    "katex": "^0.16.22"
+  },
+  "devDependencies": {
+    "@types/katex": "^0.16.7",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0"
+  }
+}

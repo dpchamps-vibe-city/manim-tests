@@ -1,0 +1,16 @@
+{
+  "lessons": [
+    {
+      "slug": "binomial-coefficient",
+      "title": "The binomial coefficient",
+      "subtitle": "From choosing two friends for a photo to finding your chances in a coin game.",
+      "level": "No algebra needed",
+      "estimatedMinutes": 12,
+      "beatCount": 4,
+      "sourceLabel": "Wikipedia — Binomial coefficient",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Binomial_coefficient",
+      "planPath": "lessons/binomial-coefficient/plan.json",
+      "poster": "lessons/binomial-coefficient/video/01-every-pair.png"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "file": "lessons/binomial-coefficient/scenes.py",
+    "scene": "EveryPair",
+    "out": "public/lessons/binomial-coefficient/video/01-every-pair.mp4",
+    "poster": "public/lessons/binomial-coefficient/video/01-every-pair.png"
+  },
+  {
+    "file": "lessons/binomial-coefficient/scenes.py",
+    "scene": "FortyPrints",
+    "out": "public/lessons/binomial-coefficient/video/02-forty-prints.mp4",
+    "poster": "public/lessons/binomial-coefficient/video/02-forty-prints.png"
+  },
+  {
+    "file": "lessons/binomial-coefficient/scenes.py",
+    "scene": "ThreeSeats",
+    "out": "public/lessons/binomial-coefficient/video/03-three-seats.mp4",
+    "poster": "public/lessons/binomial-coefficient/video/03-three-seats.png"
+  },
+  {
+    "file": "lessons/binomial-coefficient/scenes.py",
+    "scene": "CoinGame",
+    "out": "public/lessons/binomial-coefficient/video/04-coin-game.mp4",
+    "poster": "public/lessons/binomial-coefficient/video/04-coin-game.png"
+  }
+]

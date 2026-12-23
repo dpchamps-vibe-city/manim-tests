@@ -1,0 +1,321 @@
+{
+  "slug": "binomial-coefficient",
+  "title": "The binomial coefficient",
+  "subtitle": "From choosing two friends for a photo to finding your chances in a coin game.",
+  "level": "No algebra needed",
+  "estimatedMinutes": 12,
+  "exploreBeforeNotes": true,
+  "source": {
+    "label": "Wikipedia — Binomial coefficient",
+    "url": "https://en.wikipedia.org/wiki/Binomial_coefficient",
+    "rawLessonPlanPath": "lessons/binomial-coefficient/lesson-plan.md"
+  },
+  "learningObjectives": [
+    "Read “n choose k” as the number of different groups of k chosen from n.",
+    "Decide whether swapping two people changes the outcome.",
+    "Count seatings and explain why dividing by the number of orders of one group counts each group once.",
+    "Identify the choice hidden in a coin game and use the count to compare chances."
+  ],
+  "audio": {
+    "ttsVoice": "paul",
+    "ttsEngine": "Kyutai Pocket TTS (24 kHz mono WAV, voice_url=paul)",
+    "musicEngine": "ACE Music V1 Flash (sparse solo felt piano ambient, off by default)",
+    "underscore": {
+      "src": "lessons/binomial-coefficient/audio/music/underscore.mp3",
+      "title": "Sparse Solo Felt Piano Stillness",
+      "prompt": "Extremely sparse, whisper-quiet solo felt piano ambient stillness in C major at 56 BPM, in the spirit of Erik Satie and Brian Eno.",
+      "seed": 2026111,
+      "sessionId": "52f3a59dd6b941f09241c8a7bc84f54a",
+      "defaultEnabled": false,
+      "baseVolume": 0.08,
+      "duckedVolume": 0.02
+    }
+  },
+  "beats": [
+    {
+      "id": "01-every-pair",
+      "index": 1,
+      "chapterLabel": "The photo booth",
+      "title": "How many photos do we need?",
+      "summary": "Four friends find a photo booth that seats two. They want one picture of every pair. Make a guess before you press play.",
+      "narration": {
+        "voice": "paul",
+        "src": "lessons/binomial-coefficient/audio/voice/01-every-pair.wav",
+        "durationSeconds": 93.94,
+        "transcript": "Meet Ada, Ben, Cleo, and Dan. They've found a photo booth, and there's just enough room inside for two. They want a photo of every pair of friends. How many photos should they pay for? Take a moment and make a guess.\n\nLet's start with Ada and Ben. Now, suppose they swap seats. Do we need to pay for another photo? I'd say we can save our money. It's still Ada and Ben. All we care about is who's in the picture.\n\nLet's keep Ada in the booth. She's had a photo with Ben. Next she can sit with Cleo, and then with Dan. That's three photos with Ada. Now it's Ben's turn. We already have Ben with Ada. So who does he still need a picture with? Cleo, and Dan. Two more photos. And there's just one pair left. Cleo and Dan.\n\nThree, plus two, plus one. Six photos. We can even see why we didn't miss anyone. Each friend got a turn with everyone who came after them.\n\nHere's how mathematicians write the question we just answered. Read it as four choose two. Four friends to choose from, two in each picture. The answer, six, is called a binomial coefficient. It counts how many different groups you can make when the order doesn't matter."
+      },
+      "visualization": {
+        "engine": "Manim Community",
+        "sceneName": "EveryPair",
+        "src": "lessons/binomial-coefficient/video/01-every-pair.mp4",
+        "poster": "lessons/binomial-coefficient/video/01-every-pair.png",
+        "durationSeconds": 93.933,
+        "caption": "Ada, Ben, Cleo and Dan take turns. The album fills with three new pairs, then two, then one."
+      },
+      "equations": [
+        {
+          "label": "Four choose two",
+          "latex": "\\binom{4}{2}=6",
+          "note": "Read this as “four choose two.” Four friends to choose from, two in each photo, six different pairs."
+        }
+      ],
+      "keyTakeaways": [
+        "Ada has three partners. Ben has two *new* partners, since he already sat with Ada. That leaves Cleo and Dan. We need $3+2+1=6$ photos.",
+        "A **binomial coefficient** counts groups. In $\\binom{n}{k}$ (“n choose k”), $n$ is how many you have and $k$ is how many you pick. Nobody gets picked twice, and swapping places doesn’t change the group."
+      ],
+      "widget": {
+        "type": "photo-booth",
+        "title": "Make the album",
+        "subtitle": "Choose two friends to take a photo. Now choose them in reverse order. Can you find every pair?",
+        "config": {
+          "mode": "album"
+        }
+      },
+      "checkpoints": [
+        {
+          "id": "q1",
+          "eyebrow": "Question",
+          "kind": "numeric",
+          "prompt": "If the booth could fit three people, how many different groups of three could these four friends photograph?",
+          "promptAudio": {
+            "voice": "paul",
+            "src": "lessons/binomial-coefficient/audio/voice/q1.wav",
+            "durationSeconds": 5.8
+          },
+          "acceptedAnswers": [
+            "4"
+          ],
+          "inputPlaceholder": "Your answer",
+          "feedbackByAnswer": {
+            "6": "Six counted pairs. For a group of three, try naming just the person who stays outside.",
+            "24": "You’ve counted different seating orders. How many choices are there for the one friend who won’t be in the picture?"
+          },
+          "hint": "If three friends are in the booth, how many are outside? Try leaving a different person out each time.",
+          "explanation": "each of the four friends can be the one left out. That gives four different trios: $\\binom{4}{3}=4$."
+        }
+      ]
+    },
+    {
+      "id": "02-forty-prints",
+      "index": 2,
+      "chapterLabel": "Counting pairs",
+      "title": "Will forty prints be enough?",
+      "summary": "Now ten friends want a photo of every pair. The machine has just forty prints left. Can we decide whether to buy more without listing all the pairs?",
+      "narration": {
+        "voice": "paul",
+        "src": "lessons/binomial-coefficient/audio/voice/02-forty-prints.wav",
+        "durationSeconds": 103.58,
+        "transcript": "Now there are ten friends at the booth. They still want one picture of every pair, but the machine has only forty prints left. Will that be enough?\n\nWe could start writing down pairs. Instead, let's try something that might sound a little backwards. For a minute, let's say it matters who sits on the left.\n\nPut Ada on the left. How many choices do we have for the seat on the right? Nine. Ada can't sit next to herself. Each dot here is one way of seating Ada with somebody else. We could put Ben on the left instead. He'd have nine possible partners too. And the same goes for every one of the ten friends. Ten rows, with nine dots in each. That's ninety ways to fill the seats. But do we need ninety photos?\n\nLook at this dot. Ada on the left, Ben on the right. Where else did we count those two? Right here, in Ben's row. Ben on the left, Ada on the right. Two dots for one photo. Pick any pair you like. Each friend gets one turn on the left. So every pair shows up exactly twice. Let's keep just one dot from each pair.\n\nHalf of ninety is forty five. That's ten choose two. With forty prints left, we're five short. We divided by two because we counted each pair twice. If we wanted both poses, we'd keep all ninety."
+      },
+      "visualization": {
+        "engine": "Manim Community",
+        "sceneName": "FortyPrints",
+        "src": "lessons/binomial-coefficient/video/02-forty-prints.mp4",
+        "poster": "lessons/binomial-coefficient/video/02-forty-prints.png",
+        "durationSeconds": 103.567,
+        "caption": "Ten rows of nine dots represent seatings. Each seating folds onto its reverse, leaving one dot per pair."
+      },
+      "equations": [
+        {
+          "label": "Two seatings per pair",
+          "latex": "\\binom{10}{2}=\\frac{10\\times 9}{2}=45",
+          "note": "Each of the ten friends can sit on the left with any of nine partners. Every pair gets counted twice."
+        }
+      ],
+      "keyTakeaways": [
+        "The booth is five prints short. If we wanted **both poses** of every pair, we’d need all 90 prints.",
+        "A useful test: **would swapping the two people change the result?** If it would, keep both orders."
+      ],
+      "widget": {
+        "type": "formula-workbench",
+        "title": "Test the print limit",
+        "subtitle": "Find the largest group that can get one photo of every pair with 40 prints. Then keep both poses. How many friends can you fit into the same budget now?",
+        "config": {
+          "initialN": 8,
+          "initialK": 2,
+          "printLimit": 40
+        }
+      },
+      "checkpoints": [
+        {
+          "id": "q2",
+          "eyebrow": "Question",
+          "kind": "numeric",
+          "prompt": "Six friends need one photo of every pair. How many photos do they need?",
+          "promptAudio": {
+            "voice": "paul",
+            "src": "lessons/binomial-coefficient/audio/voice/q2.wav",
+            "durationSeconds": 5.56
+          },
+          "acceptedAnswers": [
+            "15"
+          ],
+          "inputPlaceholder": "Your answer",
+          "feedbackByAnswer": {
+            "30": "That’s the number of seatings. Ada with Ben and Ben with Ada are in there separately. How many photos do those two seatings need?",
+            "36": "Six choices on the left, yes. Can the person on the left also sit on the right?"
+          },
+          "hint": "Each of the six friends has five possible partners. How many times does that count each pair?",
+          "explanation": "$6\\times5$ counts each pair twice. Keeping one copy gives $30\\div2=15$ photos."
+        },
+        {
+          "id": "q2-roles",
+          "eyebrow": "Question",
+          "kind": "numeric",
+          "prompt": "The same six friends choose a photographer and a different person to pose. How many ways can they do that?",
+          "promptAudio": {
+            "voice": "paul",
+            "src": "lessons/binomial-coefficient/audio/voice/q2-roles.wav",
+            "durationSeconds": 6.84
+          },
+          "acceptedAnswers": [
+            "30"
+          ],
+          "inputPlaceholder": "Your answer",
+          "feedbackByAnswer": {
+            "15": "That counts pairs. For each pair, either friend can hold the camera. How many assignments does each pair give you?"
+          },
+          "hint": "If Ada takes Ben’s picture, is that the same assignment as Ben taking Ada’s picture?",
+          "explanation": "there are six choices for the photographer and five for the person posing. Their jobs are different, so keep all $6\\times5=30$ assignments."
+        }
+      ]
+    },
+    {
+      "id": "03-three-seats",
+      "index": 3,
+      "chapterLabel": "Groups of three",
+      "title": "Should we divide by three?",
+      "summary": "Five friends find a bigger booth. It seats three. If Ada, Ben and Cleo are in the picture, how many ways can those same three friends sit down?",
+      "narration": {
+        "voice": "paul",
+        "src": "lessons/binomial-coefficient/audio/voice/03-three-seats.wav",
+        "durationSeconds": 115.18,
+        "transcript": "Here's a bigger booth. It fits three. Five friends want one picture of every group of three. That's five choose three.\n\nLet's fill the seats again. Any of the five can sit first. Whoever sits down, that leaves four choices for the next seat, and then three for the last. For each of those five starts, there are four ways to continue, and three ways to finish. Five times four times three makes sixty seating arrangements.\n\nLast time we divided by two. There are three seats now. Should we divide by three? Let's find out by following just one group. Ada, Ben, and Cleo. How many times did these three turn up in our count of sixty?\n\nWith Ada first, Ben and Cleo can sit this way. Or they can switch places. That's two pictures already, with Ada still in the very same seat. Put Ben first, and we get two more. Put Cleo first, and we get another two. Same three friends in all six pictures.\n\nSo three only counted who sat first. Each time, we had two choices for the next seat, and one for the last. Three times two times one is six. Any three friends can switch seats in those same six ways. So our sixty arrangements give us sixty divided by six. Ten different groups.\n\nHere's another way to see it. If I tell you that Dan and Eve are waiting outside, do you know exactly who's in the booth? It has to be Ada, Ben, and Cleo. Choosing the two outside decides the three inside. That's why five choose two and five choose three give the same answer."
+      },
+      "visualization": {
+        "engine": "Manim Community",
+        "sceneName": "ThreeSeats",
+        "src": "lessons/binomial-coefficient/video/03-three-seats.mp4",
+        "poster": "lessons/binomial-coefficient/video/03-three-seats.png",
+        "durationSeconds": 115.167,
+        "caption": "Six arrangements of one trio collapse into one group. The two friends outside determine which three are inside."
+      },
+      "equations": [
+        {
+          "label": "Five choose three",
+          "latex": "\\binom{5}{3}=\\frac{5\\times4\\times3}{3\\times2\\times1}=10",
+          "note": "Five choices for the first seat, four for the next, three for the last. Each trio accounts for six of those sixty seatings."
+        }
+      ],
+      "keyTakeaways": [
+        "To count groups of any size, **count the ways to fill the seats**, then divide by the ways to rearrange the people in **one** group.",
+        "You can also choose the two friends who stay outside. They tell you exactly who sits inside. That’s why $\\binom{5}{2}=\\binom{5}{3}$."
+      ],
+      "widget": {
+        "type": "formula-workbench",
+        "title": "Inside or outside?",
+        "subtitle": "Keep five people and switch from three seats to two. Which counts change? Then try seating everyone, or nobody at all.",
+        "config": {
+          "initialN": 5,
+          "initialK": 3
+        }
+      },
+      "checkpoints": [
+        {
+          "id": "q3",
+          "eyebrow": "Question",
+          "kind": "numeric",
+          "prompt": "A pizza shop offers six toppings. You pick three different ones. How many different sets of toppings could you order?",
+          "promptAudio": {
+            "voice": "paul",
+            "src": "lessons/binomial-coefficient/audio/voice/q3.wav",
+            "durationSeconds": 8.04
+          },
+          "acceptedAnswers": [
+            "20"
+          ],
+          "inputPlaceholder": "Your answer",
+          "feedbackByAnswer": {
+            "120": "That counts all the lists. Olives, onions, peppers and peppers, onions, olives make the same pizza. How many lists are there for one pizza?",
+            "40": "Three choices tell you which topping comes first. For each start, how many ways can you list the other two?"
+          },
+          "hint": "Start with six choices, then five, then four. How many ways can you name the same three toppings?",
+          "explanation": "there are $6\\times5\\times4=120$ lists. Each pizza appears on six lists, so $120\\div6=20$ different pizzas are possible."
+        }
+      ]
+    },
+    {
+      "id": "04-coin-game",
+      "index": 4,
+      "chapterLabel": "A game of chance",
+      "title": "Who has the better deal?",
+      "summary": "We flip a fair coin four times. You score for **exactly two heads**. I score for **four heads**. Otherwise, neither of us scores. Which side would you take?",
+      "narration": {
+        "voice": "paul",
+        "src": "lessons/binomial-coefficient/audio/voice/04-coin-game.wav",
+        "durationSeconds": 126.36,
+        "transcript": "Let's play a game. We'll flip a fair coin four times. You score a point for exactly two heads. I score a point for four heads. Otherwise, nobody scores. Would you keep your side of the deal, or would you rather have mine?\n\nFor me to score, the flips have to go heads, heads, heads, heads. One particular pattern. You could score with heads, tails, heads, tails. But that's only one way. How can we find all the others without missing any?\n\nRemember our four friends? Put their names above the four flips. Every time we get heads, that friend steps into the photo. Here, heads came up on the first and third flips. That's the picture of Ada and Cleo.\n\nTry it backwards. If I show you a photo of Ben and Dan, can you tell me all four coin flips? Tails, heads, tails, heads. Once you know where the two heads go, the other two have to be tails. Each of our six photos gives you one winning pattern. And every way you can win gives us one of those photos. It's four choose two again.\n\nHow many patterns are possible altogether? The first flip gives us two. Each pattern can end with heads or tails on the next flip. So two becomes four, then eight, then sixteen. The coin is fair, and each flip is a fresh start. So all sixteen patterns are equally likely. Even four heads in a row is just as likely as any one of yours. But you have six chances out of sixteen. I have just one. You're six times as likely to score.\n\nNext time something looks hard to count, ask yourself, what am I choosing? Here, instead of choosing two people for a photo, you chose which two flips came up heads."
+      },
+      "visualization": {
+        "engine": "Manim Community",
+        "sceneName": "CoinGame",
+        "src": "lessons/binomial-coefficient/video/04-coin-game.mp4",
+        "poster": "lessons/binomial-coefficient/video/04-coin-game.png",
+        "durationSeconds": 126.367,
+        "caption": "The six pairs of friends become six ways to place two heads in four flips. Only one of the sixteen patterns has four heads."
+      },
+      "equations": [
+        {
+          "label": "Two heads in four flips",
+          "latex": "\\binom{4}{2}=6\\qquad\\frac{6}{16}\\;\\text{vs.}\\;\\frac{1}{16}",
+          "note": "Six patterns score for you, one for me. You’re six times as likely to score, even though you win fewer than half the rounds."
+        }
+      ],
+      "keyTakeaways": [
+        "A head puts the friend above that flip in the photo. `H T H T` picks Ada and Cleo. Choosing **which two flips** are heads fixes the entire pattern.",
+        "Each flip doubles the number of patterns: 2, 4, 8, 16. A fair coin with independent flips makes them equally likely. So `H H H H` is as likely as `H T H T` alone, but you can win in five other ways too."
+      ],
+      "aside": {
+        "title": "Where does the name “binomial coefficient” come from?",
+        "paragraphs": [
+          "A sum with two terms, like $1+x$, is a **binomial**. Imagine multiplying four copies together:",
+          "$(1+x)(1+x)(1+x)(1+x)$",
+          "To multiply this out, take one piece from each pair of parentheses, multiply the four pieces, then add up all the ways to do that. It’s like flipping four coins: take $x$ for heads and $1$ for tails.",
+          "For example, `H T H T` gives $x\\times 1\\times x\\times 1=x^2$. Any two heads give that same product. So we get six copies of $x^2$, written $6x^2$. The number in front, $6$, is the **coefficient**. It counts the ways to choose two of the four places."
+        ]
+      },
+      "widget": {
+        "type": "photo-booth",
+        "title": "Turn flips into photos",
+        "subtitle": "Select a friend to switch that flip between heads (H) and tails (T). The underline marks your pattern. The blue patterns have the same number of heads. Compare one head with three.",
+        "config": {
+          "mode": "coins"
+        }
+      },
+      "checkpoints": [
+        {
+          "id": "q4",
+          "eyebrow": "Question",
+          "kind": "numeric",
+          "prompt": "Suppose we flip the coin five times instead. How many different patterns have exactly two heads?",
+          "promptAudio": {
+            "voice": "paul",
+            "src": "lessons/binomial-coefficient/audio/voice/q4.wav",
+            "durationSeconds": 6.2
+          },
+          "acceptedAnswers": [
+            "10"
+          ],
+          "inputPlaceholder": "Your answer",
+          "feedbackByAnswer": {
+            "6": "Those six patterns still work if flip five is tails. What new patterns end in heads?",
+            "20": "Choosing flips one and three gives the same pattern as choosing flips three and one. How many times did you count each pattern?",
+            "32": "That counts every record of five flips. We only want the records with two heads."
+          },
+          "hint": "Choose the two positions for heads. You’ve already counted pairs from five friends.",
+          "explanation": "the two heads can go in $\\binom{5}{2}=10$ pairs of positions. The remaining three flips have to be tails. The same count works for photos, toppings and coin flips whenever you’re choosing two of five."
+        }
+      ]
+    }
+  ]
+}

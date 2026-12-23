@@ -1,0 +1,59 @@
+{
+  "01-every-pair": {
+    "friends": 0.0,
+    "question": 7.68,
+    "swap": 20.28,
+    "same": 30.6,
+    "ada": 37.82,
+    "ben": 47.62,
+    "rest": 57.3,
+    "six": 65.2,
+    "read": 75.08,
+    "name": 84.22,
+    "end": 93.94
+  },
+  "02-forty-prints": {
+    "budget": 0.0,
+    "seats": 12.82,
+    "one": 23.24,
+    "nine": 30.84,
+    "rows": 39.12,
+    "ninety": 48.02,
+    "twin": 58.98,
+    "mirror": 67.92,
+    "fold": 75.7,
+    "answer": 86.06,
+    "reason": 94.1,
+    "end": 103.58
+  },
+  "03-three-seats": {
+    "trios": 0.0,
+    "fill": 8.84,
+    "sixty": 19.52,
+    "guess": 29.12,
+    "fix": 39.66,
+    "ada": 49.7,
+    "others": 59.66,
+    "six": 68.74,
+    "divide": 80.76,
+    "outside": 90.98,
+    "complement": 101.14,
+    "end": 115.18
+  },
+  "04-coin-game": {
+    "game": 0.0,
+    "bet": 11.96,
+    "mine": 19.64,
+    "yours": 27.52,
+    "return": 36.2,
+    "example": 46.56,
+    "reverse": 52.98,
+    "reveal": 63.5,
+    "pairs": 71.3,
+    "double": 80.82,
+    "fair": 94.32,
+    "score": 105.8,
+    "close": 113.28,
+    "end": 126.36
+  }
+}

@@ -1,0 +1,80 @@
+[
+  {
+    "id": "01-every-pair",
+    "cues": [
+      ["friends", "Meet Ada, Ben, Cleo, and Dan. They've found a photo booth, and there's just enough room inside for two.", 0.6],
+      ["question", "They want a photo of every pair of friends. How many photos should they pay for? Take a moment and make a guess.", 4],
+      ["swap", "Let's start with Ada and Ben. Now, suppose they swap seats. Do we need to pay for another photo?", 2.6],
+      ["same", "I'd say we can save our money. It's still Ada and Ben. All we care about is who's in the picture.", 0.7],
+      ["ada", "Let's keep Ada in the booth. She's had a photo with Ben. Next she can sit with Cleo, and then with Dan. That's three photos with Ada.", 0.8],
+      ["ben", "Now it's Ben's turn. We already have Ben with Ada. So who does he still need a picture with?", 3],
+      ["rest", "Cleo, and Dan. Two more photos. And there's just one pair left. Cleo and Dan.", 0.9],
+      ["six", "Three, plus two, plus one. Six photos. We can even see why we didn't miss anyone. Each friend got a turn with everyone who came after them.", 0.8],
+      ["read", "Here's how mathematicians write the question we just answered. Read it as four choose two. Four friends to choose from, two in each picture.", 0.7],
+      ["name", "The answer, six, is called a binomial coefficient. It counts how many different groups you can make when the order doesn't matter.", 2.4]
+    ],
+    "questions": {
+      "q1": "If the booth could fit three people, how many different groups of three could these four friends photograph?"
+    }
+  },
+  {
+    "id": "02-forty-prints",
+    "cues": [
+      ["budget", "Now there are ten friends at the booth. They still want one picture of every pair, but the machine has only forty prints left. Will that be enough?", 3.5],
+      ["seats", "We could start writing down pairs. Instead, let's try something that might sound a little backwards. For a minute, let's say it matters who sits on the left.", 0.7],
+      ["one", "Put Ada on the left. How many choices do we have for the seat on the right?", 2.6],
+      ["nine", "Nine. Ada can't sit next to herself. Each dot here is one way of seating Ada with somebody else.", 0.8],
+      ["rows", "We could put Ben on the left instead. He'd have nine possible partners too. And the same goes for every one of the ten friends.", 0.7],
+      ["ninety", "Ten rows, with nine dots in each. That's ninety ways to fill the seats. But do we need ninety photos?", 2.6],
+      ["twin", "Look at this dot. Ada on the left, Ben on the right. Where else did we count those two?", 1.7],
+      ["mirror", "Right here, in Ben's row. Ben on the left, Ada on the right. Two dots for one photo.", 0.7],
+      ["fold", "Pick any pair you like. Each friend gets one turn on the left. So every pair shows up exactly twice. Let's keep just one dot from each pair.", 0.8],
+      ["answer", "Half of ninety is forty five. That's ten choose two. With forty prints left, we're five short.", 0.8],
+      ["reason", "We divided by two because we counted each pair twice. If we wanted both poses, we'd keep all ninety.", 2.4]
+    ],
+    "questions": {
+      "q2": "Six friends need one photo of every pair. How many photos do they need?",
+      "q2-roles": "The same six friends choose a photographer and a different person to pose. How many ways can they do that?"
+    }
+  },
+  {
+    "id": "03-three-seats",
+    "cues": [
+      ["trios", "Here's a bigger booth. It fits three. Five friends want one picture of every group of three. That's five choose three.", 0.8],
+      ["fill", "Let's fill the seats again. Any of the five can sit first. Whoever sits down, that leaves four choices for the next seat, and then three for the last.", 0.8],
+      ["sixty", "For each of those five starts, there are four ways to continue, and three ways to finish. Five times four times three makes sixty seating arrangements.", 0.6],
+      ["guess", "Last time we divided by two. There are three seats now. Should we divide by three?", 3.7],
+      ["fix", "Let's find out by following just one group. Ada, Ben, and Cleo. How many times did these three turn up in our count of sixty?", 0.8],
+      ["ada", "With Ada first, Ben and Cleo can sit this way. Or they can switch places. That's two pictures already, with Ada still in the very same seat.", 0.8],
+      ["others", "Put Ben first, and we get two more. Put Cleo first, and we get another two. Same three friends in all six pictures.", 0.8],
+      ["six", "So three only counted who sat first. Each time, we had two choices for the next seat, and one for the last. Three times two times one is six.", 0.7],
+      ["divide", "Any three friends can switch seats in those same six ways. So our sixty arrangements give us sixty divided by six. Ten different groups.", 0.9],
+      ["outside", "Here's another way to see it. If I tell you that Dan and Eve are waiting outside, do you know exactly who's in the booth?", 3],
+      ["complement", "It has to be Ada, Ben, and Cleo. Choosing the two outside decides the three inside. That's why five choose two and five choose three give the same answer.", 2.4]
+    ],
+    "questions": {
+      "q3": "A pizza shop offers six toppings. You pick three different ones. How many different sets of toppings could you order?"
+    }
+  },
+  {
+    "id": "04-coin-game",
+    "cues": [
+      ["game", "Let's play a game. We'll flip a fair coin four times. You score a point for exactly two heads. I score a point for four heads. Otherwise, nobody scores.", 0.8],
+      ["bet", "Would you keep your side of the deal, or would you rather have mine?", 3.8],
+      ["mine", "For me to score, the flips have to go heads, heads, heads, heads. One particular pattern.", 0.8],
+      ["yours", "You could score with heads, tails, heads, tails. But that's only one way. How can we find all the others without missing any?", 1.2],
+      ["return", "Remember our four friends? Put their names above the four flips. Every time we get heads, that friend steps into the photo.", 0.8],
+      ["example", "Here, heads came up on the first and third flips. That's the picture of Ada and Cleo.", 0.7],
+      ["reverse", "Try it backwards. If I show you a photo of Ben and Dan, can you tell me all four coin flips?", 3.6],
+      ["reveal", "Tails, heads, tails, heads. Once you know where the two heads go, the other two have to be tails.", 0.8],
+      ["pairs", "Each of our six photos gives you one winning pattern. And every way you can win gives us one of those photos. It's four choose two again.", 1],
+      ["double", "How many patterns are possible altogether? The first flip gives us two. Each pattern can end with heads or tails on the next flip. So two becomes four, then eight, then sixteen.", 0.9],
+      ["fair", "The coin is fair, and each flip is a fresh start. So all sixteen patterns are equally likely. Even four heads in a row is just as likely as any one of yours.", 0.8],
+      ["score", "But you have six chances out of sixteen. I have just one. You're six times as likely to score.", 0.8],
+      ["close", "Next time something looks hard to count, ask yourself, what am I choosing? Here, instead of choosing two people for a photo, you chose which two flips came up heads.", 2.4]
+    ],
+    "questions": {
+      "q4": "Suppose we flip the coin five times instead. How many different patterns have exactly two heads?"
+    }
+  }
+]
