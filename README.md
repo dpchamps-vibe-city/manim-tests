@@ -27,7 +27,15 @@ npm run build
 npm run preview
 ```
 
-### Python Environment for Manim Visualizations
+## GitHub Pages
+
+In [Settings → Pages](https://github.com/dpchamps-vibe-city/manim-tests/settings/pages), set **Build and deployment → Source** to **GitHub Actions**. Publishing `main` directly serves uncompiled TypeScript instead of the Vite build.
+
+On pushes to `main`, [the Pages workflow](.github/workflows/pages.yml) runs `npm ci` and `npm run build`, then publishes only `dist/` to [the project site](https://dpchamps-vibe-city.github.io/manim-tests/). You can also run it manually from **Actions → Deploy site to GitHub Pages**.
+
+Commit the generated lesson files under `public/lessons/`, not `dist/`. Vite copies them into the build; GitHub does not need Manim, Python, or access to local audio services.
+
+## Python Environment for Manim Visualizations
 
 ```sh
 python3 -m venv .venv
